@@ -85,3 +85,17 @@
 .card--oscuro:hover {
 	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
 }
+
+@media (max-width: 640px) {
+	.card {
+		max-width: 100%;
+	}
+
+	.title {
+		font-size: 15px;
+	}
+
+	.director {
+		font-size: 12px;
+	}
+}

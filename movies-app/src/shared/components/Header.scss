@@ -7,7 +7,20 @@
 	padding: 0 24px;
 	width: 100%;
 
+	&__title {
+		display: none;
+		font-family: system-ui, sans-serif;
+		font-size: 18px;
+		font-weight: 700;
+		color: #111827;
+		letter-spacing: -0.3px;
+	}
+
 	&--oscuro {
+		.app-header__title {
+			color: #f9fafb;
+		}
+
 		.theme-toggle {
 			border-color: #374151;
 			color: #d1d5db;
@@ -110,5 +123,27 @@
 		font-size: 14px;
 		font-weight: 600;
 		color: #111827;
+	}
+}
+
+@media (max-width: 640px) {
+	.app-header__title {
+		display: block;
+	}
+
+	.app-header .search-wrapper {
+		display: none;
+	}
+
+	.app-header__actions .lang-select,
+	.app-header__actions .clear-btn {
+		display: none;
+	}
+
+	.user-badge__name {
+		max-width: 96px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 }

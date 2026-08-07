@@ -2,6 +2,7 @@ import { useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import Card from "./shared/components/Card";
 import Navbar from "./shared/components/Navbar";
+import Search from "./features/search/Search";
 import ModalInput from "./shared/components/ui/ModalInput";
 import { useUser } from "./shared/UserContext";
 import { useTheme } from "./shared/ThemeContext";
@@ -37,6 +38,9 @@ function App() {
 				/>
 			)}
 			<Navbar onClearStorage={handleClearStorage} onResults={handleResults} />
+			<div className="mobile-search">
+				<Search onResults={handleResults} />
+			</div>
 			<div className="movie-grid">
 				{filteredMovies.map((movie) => (
 					<Card key={movie.title + resetKey} element={movie} />

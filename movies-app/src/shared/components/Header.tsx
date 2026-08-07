@@ -21,6 +21,7 @@ function Header({ onClearStorage, onResults }: HeaderProps) {
 		<header
 			className={`app-header${tema === "oscuro" ? " app-header--oscuro" : ""}`}
 		>
+			<span className="app-header__title">{t("APP_TITLE")}</span>
 			<Search onResults={onResults} />
 			<div className="app-header__actions">
 				<LangSelect
