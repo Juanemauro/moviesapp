@@ -1,0 +1,30 @@
+.search-wrapper {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.search-input {
+	padding: 8px 12px;
+	border-radius: 8px;
+	border: 1px solid #e5e7eb;
+	font-size: 16px;
+	font-family: system-ui, sans-serif;
+	width: 280px;
+
+	&:focus {
+		outline: none;
+		border-color: #111827;
+	}
+}
+
+.search__message {
+	font-family: system-ui, sans-serif;
+	font-size: 13px;
+	font-style: italic;
+	color: #6b7280;
+	background: #f3f4f6;
+	padding: 4px 10px;
+	border-radius: 20px;
+	white-space: nowrap;
+}
