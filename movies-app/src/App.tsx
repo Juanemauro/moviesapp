@@ -1,7 +1,7 @@
 import { useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import Card from "./shared/components/Card";
-import Header from "./shared/components/Header";
+import Navbar from "./shared/components/Navbar";
 import ModalInput from "./shared/components/ui/ModalInput";
 import { useUser } from "./shared/UserContext";
 import { useTheme } from "./shared/ThemeContext";
@@ -36,7 +36,7 @@ function App() {
 					onConfirm={setName}
 				/>
 			)}
-			<Header onClearStorage={handleClearStorage} onResults={handleResults} />
+			<Navbar onClearStorage={handleClearStorage} onResults={handleResults} />
 			<div className="movie-grid">
 				{filteredMovies.map((movie) => (
 					<Card key={movie.title + resetKey} element={movie} />

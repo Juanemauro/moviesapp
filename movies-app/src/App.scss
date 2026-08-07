@@ -1,5 +1,6 @@
 .app {
 	min-height: 100vh;
+	padding-top: var(--navbar-height);
 	transition: background 0.2s ease;
 
 	&--oscuro {
