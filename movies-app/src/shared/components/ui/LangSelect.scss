@@ -1,0 +1,145 @@
+.lang-select {
+	position: relative;
+
+	&__trigger {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		padding: 7px 10px;
+		border: 1px solid #e5e7eb;
+		border-radius: 8px;
+		background: transparent;
+		color: #6b7280;
+		font-family: system-ui, sans-serif;
+		cursor: pointer;
+		transition:
+			border-color 0.15s ease,
+			background 0.15s ease;
+
+		&:hover {
+			border-color: #d1d5db;
+			background: #f9fafb;
+		}
+	}
+
+	&--open &__trigger {
+		border-color: #111827;
+		background: #f9fafb;
+	}
+
+	&__current {
+		font-size: 12px;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		color: #374151;
+	}
+
+	&__chevron {
+		color: #9ca3af;
+		transition: transform 0.2s ease;
+	}
+
+	&--open &__chevron {
+		transform: rotate(180deg);
+	}
+
+	&__dropdown {
+		position: absolute;
+		top: calc(100% + 6px);
+		right: 0;
+		min-width: 164px;
+		background: #ffffff;
+		border: 1px solid #e5e7eb;
+		border-radius: 12px;
+		box-shadow:
+			0 4px 20px rgba(0, 0, 0, 0.1),
+			0 1px 4px rgba(0, 0, 0, 0.06);
+		list-style: none;
+		margin: 0;
+		padding: 4px;
+		z-index: 100;
+	}
+
+	&__option {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 9px 12px;
+		border-radius: 8px;
+		cursor: pointer;
+		transition: background 0.1s ease;
+
+		&:hover {
+			background: #f3f4f6;
+		}
+	}
+
+	&__code {
+		font-family: system-ui, sans-serif;
+		font-size: 12px;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		color: #374151;
+		min-width: 20px;
+	}
+
+	&__label {
+		font-family: system-ui, sans-serif;
+		font-size: 13px;
+		color: #6b7280;
+		flex: 1;
+	}
+
+	&__check {
+		color: #111827;
+		flex-shrink: 0;
+	}
+
+	// ── Dark mode ──────────────────────────────────────────────────────────────
+
+	&--oscuro &__trigger {
+		border-color: #374151;
+		color: #9ca3af;
+
+		&:hover {
+			background: #374151;
+			border-color: #4b5563;
+		}
+	}
+
+	&--oscuro &__current {
+		color: #d1d5db;
+	}
+
+	&--oscuro &__dropdown {
+		background: #1f2937;
+		border-color: #374151;
+		box-shadow:
+			0 4px 20px rgba(0, 0, 0, 0.4),
+			0 1px 4px rgba(0, 0, 0, 0.2);
+	}
+
+	&--oscuro &__option {
+		&:hover {
+			background: #374151;
+		}
+
+		&.lang-select__option--active {
+			.lang-select__code {
+				color: #f9fafb;
+			}
+		}
+	}
+
+	&--oscuro &__code {
+		color: #d1d5db;
+	}
+
+	&--oscuro &__label {
+		color: #9ca3af;
+	}
+
+	&--oscuro &__check {
+		color: #f9fafb;
+	}
+}
