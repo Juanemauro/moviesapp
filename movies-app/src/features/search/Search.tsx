@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import "./Search.scss";
 import { useUser } from "../../shared/UserContext";
 import { useDebounce } from "../../shared/hooks/useDebounce";
@@ -19,6 +20,7 @@ function Search({ onResults }: SearchProps) {
 	const [query, setQuery] = useState("");
 	const debouncedQuery = useDebounce(query, 400);
 	const { name } = useUser();
+	const { t } = useTranslation("Search");
 
 	useEffect(() => {
 		if (!debouncedQuery) {
@@ -43,11 +45,11 @@ function Search({ onResults }: SearchProps) {
 				className="search-input"
 				value={query}
 				onChange={(e) => setQuery(e.target.value)}
-				placeholder="Buscá una película..."
+				placeholder={t("placeholder")}
 			/>
 			{query && name && (
 				<span className="search__message">
-					Buscando para <strong>{name}</strong>
+					{t("searchingFor")} <strong>{name}</strong>
 				</span>
 			)}
 		</div>

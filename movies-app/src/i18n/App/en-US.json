@@ -1,0 +1,9 @@
+{
+	"clearViews": "Clear views",
+	"username": {
+		"prompt": "What's your name?",
+		"confirmLabel": "Enter",
+		"placeholder": "Your name..."
+	},
+	"language": "ES"
+}

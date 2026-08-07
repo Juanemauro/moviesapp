@@ -1,6 +1,6 @@
 # Convenciones del proyecto — movies-app
 
-Stack: React 19 · TypeScript 7 (strict) · Vite 6 · SASS · Vitest · Zustand · TanStack Query · React Router v7 · MUI v9
+Stack: React 19 · TypeScript 7 (strict) · Vite 6 · SASS · Vitest · Zustand · TanStack Query · React Router v7 · MUI v9 · react-i18next
 
 ---
 
@@ -10,12 +10,26 @@ Stack: React 19 · TypeScript 7 (strict) · Vite 6 · SASS · Vitest · Zustand 
 src/
   features/          # lógica y páginas agrupadas por dominio
     auth/
-    tareas/
+    tasks/
+    search/
+  i18n/              # traducciones agrupadas por componente
+    config.ts        # inicialización de i18next
+    App/
+      en-US.json
+      es-AR.json
+    Card/
+      en-US.json
+      es-AR.json
+    [NombreComponente]/
+      en-US.json
+      es-AR.json
   mock-data/         # datos estáticos tipados
   shared/
     components/      # componentes con algo de contexto de dominio (Card)
-      ui/            # primitivos atómicos y genéricos reutilizables (Modal, Boton)
+      ui/            # primitivos atómicos y genéricos reutilizables (Modal, Button)
+    hooks/           # custom hooks compartidos
     types/           # interfaces y tipos compartidos
+    utils/           # funciones puras y genéricas
   styles/            # estilos globales (global.scss)
   App.tsx / App.scss
   main.tsx
@@ -316,3 +330,53 @@ Cuando un componente tiene estado interno que debe resetearse desde un ancestro,
 - Librería: `@testing-library/react` + `@testing-library/user-event`.
 - Archivo co-ubicado con el componente: `ComponenteName.test.tsx`.
 - Correr con: `npm run test`.
+
+---
+
+## Internacionalización (i18n)
+
+Librería: `react-i18next` + `i18next`.
+Idiomas soportados: `es-AR` (default) y `en-US`.
+Configuración: `src/i18n/config.ts` — importado una sola vez en `main.tsx`.
+
+### Estructura de archivos
+
+Un directorio por componente dentro de `src/i18n/`, con un JSON por idioma:
+
+```
+src/i18n/
+  config.ts
+  App/
+    en-US.json
+    es-AR.json
+  Card/
+    en-US.json
+    es-AR.json
+```
+
+Cada directorio corresponde al **namespace** del componente (nombre en PascalCase).
+
+### Uso en componentes
+
+```tsx
+import { useTranslation } from "react-i18next";
+
+function Card() {
+  const { t } = useTranslation("Card");
+  return <button>{t("modal.confirmLabel")}</button>;
+}
+```
+
+Para cambiar de idioma (ej: botón de toggle):
+
+```tsx
+const { t, i18n } = useTranslation("App");
+i18n.changeLanguage("en-US");
+```
+
+### Convenciones de claves
+
+- camelCase, en inglés.
+- Anidar por contexto cuando hay más de dos claves del mismo scope: `modal.title`, `modal.confirmLabel`.
+- Nunca hardcodear texto de UI visible en JSX — siempre a través de `t()`.
+- Texto que es contenido/dato (ej: tareas de ejercicios) no necesita traducción.

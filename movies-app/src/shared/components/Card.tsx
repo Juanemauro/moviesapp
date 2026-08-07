@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import "./Card.scss";
 import Modal from "./ui/Modal";
 import { useLocalStorage } from "../hooks/useLocalStorage";
@@ -13,6 +13,7 @@ function Card({ element }: CardProps) {
 	const storageKey = `viewed-${element.title}`;
 	const [viewed, setViewed] = useLocalStorage(storageKey, element.viewed);
 	const modal = useModal();
+	const { t } = useTranslation("Card");
 
 	const handleCardClick = () => {
 		if (!viewed) {
@@ -45,9 +46,9 @@ function Card({ element }: CardProps) {
 
 			{modal.isOpen && (
 				<Modal
-					title="¿Marcar como vista?"
-					confirmLabel="Confirmar"
-					cancelLabel="Cancelar"
+					title={t("modal.title")}
+					confirmLabel={t("modal.confirmLabel")}
+					cancelLabel={t("modal.cancelLabel")}
 					onConfirm={handleConfirm}
 					onClose={modal.close}
 				>

@@ -23,6 +23,24 @@
 	border-radius: 20px;
 }
 
+.lang-btn {
+	background: transparent;
+	color: #6b7280;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	padding: 8px 14px;
+	font-size: 13px;
+	font-weight: 600;
+	font-family: system-ui, sans-serif;
+	cursor: pointer;
+	transition: border-color 0.15s ease, color 0.15s ease;
+
+	&:hover {
+		border-color: #111827;
+		color: #111827;
+	}
+}
+
 .clear-btn {
 	background: #f3f4f6;
 	color: #374151;

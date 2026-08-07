@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 interface Task {
 	id: number;
@@ -31,10 +32,11 @@ const INITIAL_TASKS: Task[] = [
 
 function TasksPage() {
 	const [tasks] = useState(INITIAL_TASKS);
+	const { t } = useTranslation("TasksPage");
 
 	return (
 		<section>
-			<h2>Tareas</h2>
+			<h2>{t("heading")}</h2>
 			{/* TODO: contador de completadas acá */}
 			<ul>
 				{tasks.map((t) => (

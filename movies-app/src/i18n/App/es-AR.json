@@ -1,0 +1,9 @@
+{
+	"clearViews": "Limpiar vistas",
+	"username": {
+		"prompt": "¿Cómo te llamás?",
+		"confirmLabel": "Ingresar",
+		"placeholder": "Tu nombre..."
+	},
+	"language": "EN"
+}
