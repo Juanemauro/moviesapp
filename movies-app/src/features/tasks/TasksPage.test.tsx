@@ -1,11 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import TareasPage from "./TareasPage";
+import TasksPage from "./TasksPage";
 
 // ─────────────────────────────────────────────────────────────────────────
 // MÓDULO 4 — TODO
-// Completá estos tests a medida que implementás TareasPage:
+// Completá estos tests a medida que implementás TasksPage:
 //
 // 1. Verificá que las tareas iniciales se muestran en pantalla.
 // 2. Verificá que al hacer click en un checkbox, la tarea se marca como
@@ -16,9 +16,9 @@ import TareasPage from "./TareasPage";
 // Corré los tests con: npm run test
 // ─────────────────────────────────────────────────────────────────────────
 
-describe("TareasPage", () => {
+describe("TasksPage", () => {
 	it("muestra las tareas iniciales", () => {
-		render(<TareasPage />);
+		render(<TasksPage />);
 		expect(screen.getByText(/Terminar Módulo 1/i)).toBeInTheDocument();
 	});
 

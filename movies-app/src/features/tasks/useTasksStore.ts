@@ -20,7 +20,7 @@
 //   setFiltro: (filtro) => set({ filtro }),
 // }));
 //
-// Usalo en TareasPage.jsx con selectors:
+// Usalo en TasksPage con selectors:
 //   const tareas = useTareasStore((s) => s.tareas);
 //   const toggle = useTareasStore((s) => s.toggle);
 // ─────────────────────────────────────────────────────────────────────────
