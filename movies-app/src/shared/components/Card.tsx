@@ -46,9 +46,9 @@ function Card({ element }: CardProps) {
 
 			{modal.isOpen && (
 				<Modal
-					title={t("modal.title")}
-					confirmLabel={t("modal.confirmLabel")}
-					cancelLabel={t("modal.cancelLabel")}
+					title={t("MODAL_TITLE")}
+					confirmLabel={t("MODAL_CONFIRM_LABEL")}
+					cancelLabel={t("MODAL_CANCEL_LABEL")}
 					onConfirm={handleConfirm}
 					onClose={modal.close}
 				>

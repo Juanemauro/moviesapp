@@ -376,7 +376,15 @@ i18n.changeLanguage("en-US");
 
 ### Convenciones de claves
 
-- camelCase, en inglés.
-- Anidar por contexto cuando hay más de dos claves del mismo scope: `modal.title`, `modal.confirmLabel`.
+- SCREAMING_SNAKE_CASE: mayúsculas, palabras separadas por guiones bajos.
+- Planas (sin nesting): el contexto se expresa con prefijo en la misma clave (`MODAL_TITLE`, `USERNAME_PROMPT`).
 - Nunca hardcodear texto de UI visible en JSX — siempre a través de `t()`.
 - Texto que es contenido/dato (ej: tareas de ejercicios) no necesita traducción.
+
+```json
+// bien
+{ "MODAL_TITLE": "...", "MODAL_CONFIRM_LABEL": "...", "USERNAME_PROMPT": "..." }
+
+// mal
+{ "modalTitle": "...", "modal": { "title": "..." } }
+```

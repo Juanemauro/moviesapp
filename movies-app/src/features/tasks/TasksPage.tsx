@@ -36,7 +36,7 @@ function TasksPage() {
 
 	return (
 		<section>
-			<h2>{t("heading")}</h2>
+			<h2>{t("HEADING")}</h2>
 			{/* TODO: contador de completadas acá */}
 			<ul>
 				{tasks.map((t) => (

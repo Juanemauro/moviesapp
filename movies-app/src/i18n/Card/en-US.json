@@ -1,7 +1,5 @@
 {
-	"modal": {
-		"title": "Mark as viewed?",
-		"confirmLabel": "Confirm",
-		"cancelLabel": "Cancel"
-	}
+	"MODAL_TITLE": "Mark as viewed?",
+	"MODAL_CONFIRM_LABEL": "Confirm",
+	"MODAL_CANCEL_LABEL": "Cancel"
 }

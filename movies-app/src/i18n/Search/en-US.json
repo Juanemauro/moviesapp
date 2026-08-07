@@ -1,4 +1,4 @@
 {
-	"placeholder": "Search for a movie...",
-	"searchingFor": "Searching for"
+	"PLACEHOLDER": "Search for a movie...",
+	"SEARCHING_FOR": "Searching for"
 }

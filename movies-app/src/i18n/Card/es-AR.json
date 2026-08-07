@@ -1,7 +1,5 @@
 {
-	"modal": {
-		"title": "¿Marcar como vista?",
-		"confirmLabel": "Confirmar",
-		"cancelLabel": "Cancelar"
-	}
+	"MODAL_TITLE": "¿Marcar como vista?",
+	"MODAL_CONFIRM_LABEL": "Confirmar",
+	"MODAL_CANCEL_LABEL": "Cancelar"
 }

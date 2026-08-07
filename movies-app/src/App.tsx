@@ -32,9 +32,9 @@ function App() {
 		<div>
 			{!name && (
 				<ModalInput
-					title={t("username.prompt")}
-					confirmLabel={t("username.confirmLabel")}
-					placeholder={t("username.placeholder")}
+					title={t("USERNAME_PROMPT")}
+					confirmLabel={t("USERNAME_CONFIRM_LABEL")}
+					placeholder={t("USERNAME_PLACEHOLDER")}
 					onConfirm={setName}
 				/>
 			)}
@@ -42,10 +42,10 @@ function App() {
 				<Search onResults={handleResults} />
 				<div className="app-header__actions">
 					<button className="lang-btn" onClick={handleLanguageToggle}>
-						{t("language")}
+						{t("LANGUAGE")}
 					</button>
 					<button className="clear-btn" onClick={handleClearStorage}>
-						{t("clearViews")}
+						{t("CLEAR_VIEWS")}
 					</button>
 					{name && <span className="user">{name}</span>}
 				</div>

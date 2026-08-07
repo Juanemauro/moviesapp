@@ -1,9 +1,7 @@
 {
-	"clearViews": "Clear views",
-	"username": {
-		"prompt": "What's your name?",
-		"confirmLabel": "Enter",
-		"placeholder": "Your name..."
-	},
-	"language": "ES"
+	"CLEAR_VIEWS": "Clear views",
+	"USERNAME_PROMPT": "What's your name?",
+	"USERNAME_CONFIRM_LABEL": "Enter",
+	"USERNAME_PLACEHOLDER": "Your name...",
+	"LANGUAGE": "ES"
 }

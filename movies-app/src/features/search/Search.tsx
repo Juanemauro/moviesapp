@@ -45,11 +45,11 @@ function Search({ onResults }: SearchProps) {
 				className="search-input"
 				value={query}
 				onChange={(e) => setQuery(e.target.value)}
-				placeholder={t("placeholder")}
+				placeholder={t("PLACEHOLDER")}
 			/>
 			{query && name && (
 				<span className="search__message">
-					{t("searchingFor")} <strong>{name}</strong>
+					{t("SEARCHING_FOR")} <strong>{name}</strong>
 				</span>
 			)}
 		</div>
