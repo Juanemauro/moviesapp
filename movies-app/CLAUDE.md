@@ -389,3 +389,47 @@ i18n.changeLanguage("en-US");
 // mal
 { "modalTitle": "...", "modal": { "title": "..." } }
 ```
+
+---
+
+## Responsividad
+
+### Breakpoints
+
+| Token | Valor | Usos principales |
+|---|---|---|
+| Mobile | `640px` | Navbar compacto, grid 2 columnas, búsqueda debajo del navbar |
+| Tablet | `768px` | Ajustes intermedios opcionales |
+
+### Enfoque: desktop-first
+
+Los estilos base corresponden a desktop. Las reglas para pantallas pequeñas usan `@media (max-width: 640px)`. Si el valor del breakpoint se repite más de dos veces, extraerlo a una variable SASS.
+
+### Navbar responsive
+
+- **Desktop** (`> 640px`): Navbar completo — búsqueda, selector de idioma, toggle de tema, botón limpiar, badge de usuario.
+- **Mobile** (`≤ 640px`): Navbar compacto — título de la app (izquierda), toggle de tema + badge de usuario (derecha). El `lang-select` y `clear-btn` se ocultan. La búsqueda se mueve al área de contenido inmediatamente debajo del navbar (componente `.mobile-search` en `App.tsx`).
+
+Un componente que está en el Navbar en desktop y debe ser funcional en mobile **se mueve al área de contenido**, no se oculta sin alternativa.
+
+### Grid responsive
+
+```scss
+.movie-grid {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+
+  @media (max-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 16px;
+    row-gap: 24px;
+    justify-items: stretch;
+  }
+}
+```
+
+### Reglas SCSS para responsive
+
+- Declarar `@media` al nivel del selector raíz o como bloque separado al final del archivo — nunca dentro de bloques BEM anidados con `&` que ya estén a más de un nivel de profundidad, para evitar errores de SASS.
+- `box-sizing: border-box` ya está aplicado globalmente en `global.scss`; los inputs con `width: 100%` lo respetan automáticamente.
+- Las cards eliminan `max-width` en mobile para adaptarse al grid de 2 columnas (`max-width: 100%`).
+- Nunca usar `style={{ }}` para responsividad — siempre SCSS.
