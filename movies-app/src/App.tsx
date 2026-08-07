@@ -1,41 +1,51 @@
-import TareasPage from "./features/tareas/TareasPage";
+import { useState, useCallback } from "react";
 import Card from "./shared/components/Card";
+import Search from "./features/search/Search";
+import ModalInput from "./shared/components/ui/ModalInput";
+import { useUser } from "./shared/UserContext";
+import { removeStorageItems } from "./shared/utils/storage";
 import "./App.scss";
 import movies from "./mock-data/MockMovies";
-
-// ─────────────────────────────────────────────────────────────────────────
-// Este archivo arranca lo más simple posible: solo renderiza TareasPage.
-// A medida que avances por los módulos del curso, vas a ir envolviendo
-// <App /> con más providers. Dejamos los imports comentados como guía,
-// en el orden en que probablemente los vayas a necesitar:
-//
-// Módulo 2 (Hooks) -> ThemeProvider propio (Context)
-//   import { ThemeProvider } from "./shared/ThemeContext";
-//
-// Módulo 3 (Estado global) -> no hace falta un Provider si usás Zustand,
-//   los stores se importan directo donde los necesites.
-//
-// Módulo 4 (Routing) -> reemplazá el render directo de TareasPage
-//   por <RouterProvider router={router} /> usando ./routes
-//
-// Módulo 5 (Asincronismo) -> QueryClientProvider de TanStack Query
-//   import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
-//
-// Módulo 6 (Estilos) -> ThemeProvider de MUI (createTheme)
-//   import { ThemeProvider as MuiThemeProvider } from "@mui/material/styles";
-// ─────────────────────────────────────────────────────────────────────────
+import type { Movie } from "./shared/types/Movie";
 
 function App() {
+	const { name, setName } = useUser();
+	const [resetKey, setResetKey] = useState(0);
+	const [filteredMovies, setFilteredMovies] = useState<Movie[]>(movies);
+
+	const handleClearStorage = () => {
+		removeStorageItems(movies.map((movie) => `viewed-${movie.title}`));
+		setResetKey((k) => k + 1);
+	};
+
+	const handleResults = useCallback((results: Movie[]) => {
+		setFilteredMovies(results);
+	}, []);
+
 	return (
-		// <div className="app-shell">
-		//   <h1>Gestor de Tareas</h1>
-		//   <p>Mini-proyecto integrador — curso de React para devs Angular.</p>
-		//   <TareasPage />
-		// </div>
-		<div className="movie-grid">
-			{movies.map((movie) => (
-				<Card key={movie.title} element={movie} />
-			))}
+		<div>
+			{!name && (
+				<ModalInput
+					title="¿Cómo te llamás?"
+					confirmLabel="Ingresar"
+					placeholder="Tu nombre..."
+					onConfirm={setName}
+				/>
+			)}
+			<div className="app-header">
+				<Search onResults={handleResults} />
+				<div className="app-header__actions">
+					<button className="clear-btn" onClick={handleClearStorage}>
+						Limpiar vistas
+					</button>
+					{name && <span className="user">{name}</span>}
+				</div>
+			</div>
+			<div className="movie-grid">
+				{filteredMovies.map((movie) => (
+					<Card key={movie.title + resetKey} element={movie} />
+				))}
+			</div>
 		</div>
 	);
 }
