@@ -8,12 +8,12 @@
 // ─────────────────────────────────────────────────────────────────────────
 
 function LoginPage() {
-  return (
-    <div>
-      <h2>Login</h2>
-      {/* TODO: formulario de login */}
-    </div>
-  );
+	return (
+		<div>
+			<h2>Login</h2>
+			{/* TODO: formulario de login */}
+		</div>
+	);
 }
 
 export default LoginPage;

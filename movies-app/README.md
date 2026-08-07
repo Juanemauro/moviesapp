@@ -26,14 +26,14 @@ npm run test
 
 ## Mapa de módulos → archivos
 
-| Módulo | Tema | Dónde trabajar |
-|---|---|---|
-| 1 | Fundamentos (JSX, props, estado) | `src/features/tareas/TareasPage.jsx`, `src/shared/components/Boton.jsx` |
-| 2 | Hooks (useEffect, useContext, custom hooks) | `src/shared/ThemeContext.jsx` |
-| 3 | Estado global (Zustand) | `src/features/tareas/useTareasStore.js` |
-| 4 | Routing, formularios, testing y arquitectura | `src/routes.jsx`, `src/features/auth/`, `src/features/tareas/TareasPage.test.jsx` |
-| 5 | Asincronismo (TanStack Query) | `src/features/tareas/useTareas.js` |
-| 6 | Estilos y theming (CSS Modules, MUI) | `src/shared/components/Boton.module.css`, theme de MUI en `App.jsx` |
+| Módulo | Tema                                         | Dónde trabajar                                                                    |
+| ------ | -------------------------------------------- | --------------------------------------------------------------------------------- |
+| 1      | Fundamentos (JSX, props, estado)             | `src/features/tareas/TareasPage.jsx`, `src/shared/components/Boton.jsx`           |
+| 2      | Hooks (useEffect, useContext, custom hooks)  | `src/shared/ThemeContext.jsx`                                                     |
+| 3      | Estado global (Zustand)                      | `src/features/tareas/useTareasStore.js`                                           |
+| 4      | Routing, formularios, testing y arquitectura | `src/routes.jsx`, `src/features/auth/`, `src/features/tareas/TareasPage.test.jsx` |
+| 5      | Asincronismo (TanStack Query)                | `src/features/tareas/useTareas.js`                                                |
+| 6      | Estilos y theming (CSS Modules, MUI)         | `src/shared/components/Boton.module.css`, theme de MUI en `App.jsx`               |
 
 Cada uno de esos archivos tiene un bloque de comentarios `TODO` con los
 pasos sugeridos — son una guía, no una receta rígida. Si preferís resolverlo

@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import TareasPage from "./TareasPage.jsx";
+import TareasPage from "./TareasPage";
 
 // ─────────────────────────────────────────────────────────────────────────
 // MÓDULO 4 — TODO
@@ -17,10 +17,10 @@ import TareasPage from "./TareasPage.jsx";
 // ─────────────────────────────────────────────────────────────────────────
 
 describe("TareasPage", () => {
-  it("muestra las tareas iniciales", () => {
-    render(<TareasPage />);
-    expect(screen.getByText(/Terminar Módulo 1/i)).toBeInTheDocument();
-  });
+	it("muestra las tareas iniciales", () => {
+		render(<TareasPage />);
+		expect(screen.getByText(/Terminar Módulo 1/i)).toBeInTheDocument();
+	});
 
-  // TODO: it("marca una tarea como completada al hacer click", async () => { ... });
+	// TODO: it("marca una tarea como completada al hacer click", async () => { ... });
 });

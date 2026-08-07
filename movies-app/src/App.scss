@@ -1,0 +1,10 @@
+.movie-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	column-gap: 32px;
+	row-gap: 48px;
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 24px;
+	justify-items: center;
+}

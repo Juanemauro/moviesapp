@@ -5,12 +5,12 @@
 // ─────────────────────────────────────────────────────────────────────────
 
 function AdminPage() {
-  return (
-    <div>
-      <h2>Panel de administración</h2>
-      <p>Si ves esto, es porque el loader te dejó pasar.</p>
-    </div>
-  );
+	return (
+		<div>
+			<h2>Panel de administración</h2>
+			<p>Si ves esto, es porque el loader te dejó pasar.</p>
+		</div>
+	);
 }
 
 export default AdminPage;

@@ -1,5 +1,11 @@
 import { useState } from "react";
 
+interface Tarea {
+	id: number;
+	texto: string;
+	hecha: boolean;
+}
+
 // ─────────────────────────────────────────────────────────────────────────
 // MÓDULO 1 — TODO
 // 1. Reemplazá el array fijo de abajo por estado con useState.
@@ -17,26 +23,26 @@ import { useState } from "react";
 //   usando TanStack Query (ver ./useTareas.js).
 // ─────────────────────────────────────────────────────────────────────────
 
-const TAREAS_INICIALES = [
-  { id: 1, texto: "Terminar Módulo 1 del curso de React", hecha: false },
-  { id: 2, texto: "Practicar props y JSX", hecha: false },
-  { id: 3, texto: "Repasar la analogía con Angular", hecha: false },
+const TAREAS_INICIALES: Tarea[] = [
+	{ id: 1, texto: "Terminar Módulo 1 del curso de React", hecha: false },
+	{ id: 2, texto: "Practicar props y JSX", hecha: false },
+	{ id: 3, texto: "Repasar la analogía con Angular", hecha: false },
 ];
 
 function TareasPage() {
-  const [tareas] = useState(TAREAS_INICIALES);
+	const [tareas] = useState(TAREAS_INICIALES);
 
-  return (
-    <section>
-      <h2>Tareas</h2>
-      {/* TODO: contador de completadas acá */}
-      <ul>
-        {tareas.map((t) => (
-          <li key={t.id}>{t.texto}</li>
-        ))}
-      </ul>
-    </section>
-  );
+	return (
+		<section>
+			<h2>Tareas</h2>
+			{/* TODO: contador de completadas acá */}
+			<ul>
+				{tareas.map((t) => (
+					<li key={t.id}>{t.texto}</li>
+				))}
+			</ul>
+		</section>
+	);
 }
 
 export default TareasPage;
