@@ -3,5 +3,7 @@
 	"USERNAME_PROMPT": "¿Cómo te llamás?",
 	"USERNAME_CONFIRM_LABEL": "Ingresar",
 	"USERNAME_PLACEHOLDER": "Tu nombre...",
-	"LANGUAGE": "EN"
+	"LANGUAGE": "EN",
+	"THEME_DARK": "Oscuro",
+	"THEME_LIGHT": "Claro"
 }

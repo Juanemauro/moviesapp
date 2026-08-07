@@ -3,5 +3,7 @@
 	"USERNAME_PROMPT": "What's your name?",
 	"USERNAME_CONFIRM_LABEL": "Enter",
 	"USERNAME_PLACEHOLDER": "Your name...",
-	"LANGUAGE": "ES"
+	"LANGUAGE": "ES",
+	"THEME_DARK": "Dark",
+	"THEME_LIGHT": "Light"
 }

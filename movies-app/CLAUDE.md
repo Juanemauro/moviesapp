@@ -225,6 +225,7 @@ Carpeta: `src/shared/hooks/`. Un archivo por hook, nombrado igual que la funció
 | `useModal` | `useState(false)` + handlers `open` / `close`. Retorna `{ isOpen, open, close }`. |
 | `useDebounce<T>` | Retrasa la propagación de un valor hasta que deja de cambiar durante `delay` ms. Retorna el valor debounced. |
 | `useUser` | Acceso tipado al `UserContext`. Lanza error si se usa fuera del provider. Vive en `UserContext.tsx`. |
+| `useTheme` | Acceso tipado al `ThemeContext`. Retorna `{ tema, toggleTema }`. Lanza error si se usa fuera del provider. Vive en `ThemeContext.tsx`. |
 
 Reglas:
 - Todo custom hook empieza con `use` (requerido por las reglas de hooks de React).

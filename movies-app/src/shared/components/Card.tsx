@@ -3,6 +3,7 @@ import "./Card.scss";
 import Modal from "./ui/Modal";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import { useModal } from "../hooks/useModal";
+import { useTheme } from "../ThemeContext";
 import type { Movie } from "../types/Movie";
 
 interface CardProps {
@@ -14,6 +15,7 @@ function Card({ element }: CardProps) {
 	const [viewed, setViewed] = useLocalStorage(storageKey, element.viewed);
 	const modal = useModal();
 	const { t } = useTranslation("Card");
+	const { tema } = useTheme();
 
 	const handleCardClick = () => {
 		if (!viewed) {
@@ -31,7 +33,7 @@ function Card({ element }: CardProps) {
 	return (
 		<>
 			<div
-				className={`card${viewed ? " card--viewed" : ""}`}
+				className={`card${viewed ? " card--viewed" : ""}${tema === "oscuro" ? " card--oscuro" : ""}`}
 				onClick={handleCardClick}
 			>
 				<div className="image-wrapper">

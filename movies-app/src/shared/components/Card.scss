@@ -60,3 +60,28 @@
 	font-weight: 400;
 	color: #374151;
 }
+
+.card--oscuro {
+	background: #1f2937;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+
+	.image-wrapper {
+		background: #374151;
+	}
+
+	.title {
+		color: #f9fafb;
+	}
+
+	.year {
+		color: #9ca3af;
+	}
+
+	.director {
+		color: #d1d5db;
+	}
+}
+
+.card--oscuro:hover {
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}

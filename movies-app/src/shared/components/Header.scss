@@ -1,0 +1,89 @@
+%outline-btn {
+	background: transparent;
+	color: #6b7280;
+	border: 1px solid #e5e7eb;
+	border-radius: 8px;
+	padding: 8px 14px;
+	font-size: 13px;
+	font-weight: 600;
+	font-family: system-ui, sans-serif;
+	cursor: pointer;
+	transition:
+		border-color 0.15s ease,
+		color 0.15s ease;
+
+	&:hover {
+		border-color: #111827;
+		color: #111827;
+	}
+}
+
+.app-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 24px 24px 0;
+
+	&--oscuro {
+		.theme-btn,
+		.lang-btn,
+		.clear-btn {
+			background: #1f2937;
+			color: #d1d5db;
+			border-color: #374151;
+
+			&:hover {
+				background: #374151;
+				color: #f9fafb;
+				border-color: #4b5563;
+			}
+		}
+
+		.user {
+			background: #374151;
+		}
+	}
+}
+
+.app-header__actions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.user {
+	font-family: system-ui, sans-serif;
+	font-size: 14px;
+	font-weight: 600;
+	color: #ffffff;
+	background: #111827;
+	padding: 6px 14px;
+	border-radius: 20px;
+}
+
+.theme-btn {
+	@extend %outline-btn;
+}
+
+.lang-btn {
+	@extend %outline-btn;
+}
+
+.clear-btn {
+	background: #f3f4f6;
+	color: #374151;
+	border: none;
+	border-radius: 8px;
+	padding: 8px 18px;
+	font-size: 14px;
+	font-weight: 500;
+	font-family: system-ui, sans-serif;
+	cursor: pointer;
+	transition: background 0.15s ease;
+
+	&:hover {
+		background: #e5e7eb;
+	}
+}
